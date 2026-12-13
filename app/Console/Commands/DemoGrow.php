@@ -68,6 +68,89 @@ class DemoGrow extends Command
         'Gilgit' => ['Gilgit-Baltistan', 35.9208, 74.3080, ['Jutial', 'Zulfiqarabad', 'Airport Road']],
         'Skardu' => ['Gilgit-Baltistan', 35.2971, 75.6333, ['Satpara Road', 'College Road', 'Hussainabad']],
         'Gwadar' => ['Balochistan', 25.1264, 62.3225, ['Marine Drive', 'New Town', 'Fish Harbour Road']],
+
+        // Punjab: district and mid-sized cities
+        'Wah Cantt' => ['Punjab', 33.7715, 72.7511, ['Lalazar', 'New City', 'GT Road', 'Officers Colony']],
+        'Taxila' => ['Punjab', 33.7463, 72.8397, ['GT Road', 'Taxila Cantt', 'Khanpur Road']],
+        'Attock' => ['Punjab', 33.7660, 72.3609, ['Civil Lines', 'Kamra Road', 'Pindi Road']],
+        'Chakwal' => ['Punjab', 32.9328, 72.8630, ['Talagang Road', 'Bhaun Road', 'Civil Lines']],
+        'Mandi Bahauddin' => ['Punjab', 32.5861, 73.4917, ['Phalia Road', 'Rasool Road', 'Civil Lines']],
+        'Hafizabad' => ['Punjab', 32.0709, 73.6880, ['Gujranwala Road', 'Pindi Bhattian Road', 'Civil Lines']],
+        'Wazirabad' => ['Punjab', 32.4426, 74.1200, ['GT Road', 'Sialkot Road', 'Civil Lines']],
+        'Daska' => ['Punjab', 32.3245, 74.3500, ['Sialkot Road', 'Gujranwala Road', 'Model Town']],
+        'Kamoke' => ['Punjab', 31.9744, 74.2244, ['GT Road', 'Civil Lines', 'Main Bazaar']],
+        'Narowal' => ['Punjab', 32.1020, 74.8730, ['Shakargarh Road', 'Zafarwal Road', 'Civil Lines']],
+        'Nankana Sahib' => ['Punjab', 31.4504, 73.7067, ['Shahkot Road', 'Civil Lines', 'Main Bazaar']],
+        'Jaranwala' => ['Punjab', 31.3333, 73.4167, ['Faisalabad Road', 'Lahore Road', 'Model Town']],
+        'Jhang' => ['Punjab', 31.2681, 72.3181, ['Satellite Town', 'Gojra Road', 'Civil Lines', 'Faisalabad Road']],
+        'Toba Tek Singh' => ['Punjab', 30.9709, 72.4826, ['Gojra Road', 'Civil Lines', 'Model Town']],
+        'Gojra' => ['Punjab', 31.1487, 72.6866, ['Toba Road', 'Jhang Road', 'Civil Lines']],
+        'Kamalia' => ['Punjab', 30.7267, 72.6450, ['Pirmahal Road', 'Civil Lines', 'Main Bazaar']],
+        'Khushab' => ['Punjab', 32.2967, 72.3525, ['Jauharabad', 'Sargodha Road', 'Civil Lines']],
+        'Mianwali' => ['Punjab', 32.5839, 71.5370, ['Talagang Road', 'Civil Lines', 'Model Town']],
+        'Bhakkar' => ['Punjab', 31.6333, 71.0667, ['Jhang Road', 'Civil Lines', 'Model Town']],
+        'Layyah' => ['Punjab', 30.9693, 70.9428, ['Chowk Azam Road', 'Civil Lines', 'Model Town']],
+        'Khanewal' => ['Punjab', 30.3017, 71.9321, ['Multan Road', 'Kabirwala Road', 'Civil Lines']],
+        'Vehari' => ['Punjab', 30.0445, 72.3556, ['Multan Road', 'Karampur Road', 'Model Town']],
+        'Burewala' => ['Punjab', 30.1667, 72.6500, ['Vehari Road', 'Model Town', 'Civil Lines']],
+        'Pakpattan' => ['Punjab', 30.3436, 73.3880, ['Arifwala Road', 'Sahiwal Road', 'Civil Lines']],
+        'Arifwala' => ['Punjab', 30.2906, 73.0657, ['Pakpattan Road', 'Model Town', 'Main Bazaar']],
+        'Lodhran' => ['Punjab', 29.5339, 71.6324, ['Bahawalpur Road', 'Multan Road', 'Civil Lines']],
+        'Muzaffargarh' => ['Punjab', 30.0703, 71.1933, ['Multan Road', 'Alipur Road', 'Civil Lines']],
+        'Kot Addu' => ['Punjab', 30.4700, 70.9667, ['Muzaffargarh Road', 'Civil Lines', 'Main Bazaar']],
+        'Rajanpur' => ['Punjab', 29.1044, 70.3298, ['Jampur Road', 'Civil Lines', 'Main Bazaar']],
+        'Bahawalnagar' => ['Punjab', 29.9987, 73.2536, ['Chishtian Road', 'Haroonabad Road', 'Civil Lines']],
+        'Chishtian' => ['Punjab', 29.7965, 72.8573, ['Bahawalnagar Road', 'Model Town', 'Main Bazaar']],
+        'Sadiqabad' => ['Punjab', 28.3091, 70.1307, ['Rahim Yar Khan Road', 'Model Town', 'Civil Lines']],
+        'Khanpur' => ['Punjab', 28.6475, 70.6567, ['Rahim Yar Khan Road', 'Civil Lines', 'Main Bazaar']],
+
+        // Sindh
+        'Jacobabad' => ['Sindh', 28.2769, 68.4514, ['Quetta Road', 'Station Road', 'Civil Lines']],
+        'Shikarpur' => ['Sindh', 27.9556, 68.6382, ['Lakhi Gate', 'Station Road', 'Civil Lines']],
+        'Khairpur' => ['Sindh', 27.5295, 68.7592, ['Station Road', 'Civil Lines', 'Sukkur Road']],
+        'Ghotki' => ['Sindh', 28.0060, 69.3155, ['National Highway', 'Station Road', 'Civil Lines']],
+        'Dadu' => ['Sindh', 26.7319, 67.7750, ['Indus Highway', 'Station Road', 'Civil Lines']],
+        'Sanghar' => ['Sindh', 26.0464, 68.9481, ['Nawabshah Road', 'Civil Lines', 'Main Bazaar']],
+        'Tando Allahyar' => ['Sindh', 25.4605, 68.7186, ['Hyderabad Road', 'Civil Lines', 'Main Bazaar']],
+        'Kotri' => ['Sindh', 25.3656, 68.3081, ['Indus Highway', 'Site Area', 'Civil Lines']],
+        'Thatta' => ['Sindh', 24.7461, 67.9235, ['Makli', 'National Highway', 'Civil Lines']],
+        'Badin' => ['Sindh', 24.6560, 68.8370, ['Hyderabad Road', 'Civil Lines', 'Main Bazaar']],
+        'Umerkot' => ['Sindh', 25.3616, 69.7362, ['Mirpur Khas Road', 'Civil Lines', 'Main Bazaar']],
+        'Mithi' => ['Sindh', 24.7400, 69.8000, ['Islamkot Road', 'Civil Lines', 'Main Bazaar']],
+
+        // Khyber Pakhtunkhwa
+        'Nowshera' => ['Khyber Pakhtunkhwa', 34.0153, 71.9747, ['Cantt', 'GT Road', 'Pabbi']],
+        'Charsadda' => ['Khyber Pakhtunkhwa', 34.1482, 71.7406, ['Mardan Road', 'Peshawar Road', 'Civil Lines']],
+        'Swabi' => ['Khyber Pakhtunkhwa', 34.1201, 72.4700, ['Mardan Road', 'Jehangira Road', 'Main Bazaar']],
+        'Kohat' => ['Khyber Pakhtunkhwa', 33.5869, 71.4429, ['KDA', 'Cantt', 'Hangu Road']],
+        'Karak' => ['Khyber Pakhtunkhwa', 33.1167, 71.0944, ['Indus Highway', 'Civil Lines', 'Main Bazaar']],
+        'Bannu' => ['Khyber Pakhtunkhwa', 32.9889, 70.6056, ['Township', 'Cantt', 'Kohat Road']],
+        'Dera Ismail Khan' => ['Khyber Pakhtunkhwa', 31.8314, 70.9019, ['Cantt', 'Circular Road', 'Bannu Road']],
+        'Haripur' => ['Khyber Pakhtunkhwa', 33.9946, 72.9106, ['GT Road', 'Khanpur Road', 'Civil Lines']],
+        'Mansehra' => ['Khyber Pakhtunkhwa', 34.3302, 73.1968, ['Abbottabad Road', 'Shinkiari Road', 'Kashmir Road']],
+        'Batkhela' => ['Khyber Pakhtunkhwa', 34.6170, 71.9700, ['Swat Road', 'Main Bazaar', 'Civil Lines']],
+        'Timergara' => ['Khyber Pakhtunkhwa', 34.8283, 71.8411, ['Chitral Road', 'Main Bazaar', 'Civil Lines']],
+        'Chitral' => ['Khyber Pakhtunkhwa', 35.8518, 71.7864, ['Shahi Bazaar', 'Airport Road', 'Danin']],
+
+        // Balochistan
+        'Hub' => ['Balochistan', 25.0500, 66.8833, ['RCD Highway', 'Industrial Area', 'Main Bazaar']],
+        'Turbat' => ['Balochistan', 26.0023, 63.0440, ['Main Bazaar', 'Airport Road', 'Satellite Town']],
+        'Khuzdar' => ['Balochistan', 27.8000, 66.6167, ['RCD Highway', 'Civil Lines', 'Main Bazaar']],
+        'Sibi' => ['Balochistan', 29.5430, 67.8773, ['Jinnah Road', 'Civil Lines', 'Main Bazaar']],
+        'Dera Murad Jamali' => ['Balochistan', 28.5466, 68.2231, ['National Highway', 'Civil Lines', 'Main Bazaar']],
+        'Chaman' => ['Balochistan', 30.9210, 66.4597, ['Mall Road', 'Civil Lines', 'Main Bazaar']],
+        'Loralai' => ['Balochistan', 30.3705, 68.5979, ['Cantt', 'Civil Lines', 'Main Bazaar']],
+        'Zhob' => ['Balochistan', 31.3417, 69.4486, ['Cantt', 'Civil Lines', 'Main Bazaar']],
+
+        // Gilgit-Baltistan
+        'Hunza' => ['Gilgit-Baltistan', 36.3167, 74.6500, ['Karimabad', 'Aliabad', 'Altit']],
+        'Chilas' => ['Gilgit-Baltistan', 35.4206, 74.0960, ['Karakoram Highway', 'Main Bazaar', 'Civil Lines']],
+
+        // Azad Kashmir
+        'Kotli' => ['Azad Kashmir', 33.5156, 73.9019, ['Main Bazaar', 'Mirpur Road', 'Civil Lines']],
+        'Rawalakot' => ['Azad Kashmir', 33.8578, 73.7604, ['Main Bazaar', 'Banjosa Road', 'Civil Lines']],
+        'Bagh' => ['Azad Kashmir', 33.9811, 73.7761, ['Main Bazaar', 'Sudhan Gali Road', 'Civil Lines']],
+        'Bhimber' => ['Azad Kashmir', 32.9747, 74.0786, ['Main Bazaar', 'Mirpur Road', 'Civil Lines']],
     ];
 
     private const SLOTS = [['10:00', '14:00'], ['15:00', '18:30'], ['19:00', '23:30']];
@@ -402,7 +485,10 @@ class DemoGrow extends Command
         // Owner account with a unique name, email and phone.
         $owner = null;
         for ($try = 0; $try < 25 && !$owner; $try++) {
-            $full = self::FIRST[array_rand(self::FIRST)] . ' ' . self::LAST[array_rand(self::LAST)];
+            // Add a middle name once plain first + last pairs keep colliding (that pool is small).
+            $full = self::FIRST[array_rand(self::FIRST)]
+                . ($try > 3 ? ' ' . self::MIDDLE[array_rand(self::MIDDLE)] : '')
+                . ' ' . self::LAST[array_rand(self::LAST)];
             $email = Str::slug($full, '.') . '.owner' . DemoDataSeeder::DEMO_DOMAIN;
             if (!DB::table('users')->where('name', $full)->orWhere('email', $email)->exists()) {
                 $owner = [$full, $email];

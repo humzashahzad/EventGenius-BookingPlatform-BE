@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(\App\Services\LiveData::class);
     }
 
     /**
@@ -30,6 +31,23 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->configureAuthRateLimits();
+        $this->registerLiveData();
+    }
+
+    /**
+     * Data change events: observe the shared records and broadcast each distinct change once at the
+     * end of the request (after the response is sent) or after each queued job.
+     */
+    private function registerLiveData(): void
+    {
+        foreach (array_keys(\App\Services\LiveData::ENTITY_BY_CLASS) as $model) {
+            $model::observe(\App\Observers\LiveDataObserver::class);
+        }
+
+        $flush = fn () => \App\Services\LiveData::flushPending();
+        $this->app->terminating($flush);
+        Queue::after($flush);
+        Queue::exceptionOccurred($flush);
     }
 
     /**
@@ -60,6 +78,24 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('auth-password', fn (Request $request) => [
             Limit::perMinute(3)->by('pwd:' . $email($request) . '|' . $request->ip())->response($tooMany('password reset')),
             Limit::perMinute(10)->by('pwd-ip:' . $request->ip())->response($tooMany('password reset')),
+        ]);
+
+        // Ask EventGenius (chat search): per visitor per minute and per day, plus a site-wide ceiling
+        // so a burst of chat traffic can never crowd out normal browsing on this small server.
+        $chatLimited = fn (string $text) => function (Request $request, array $headers) use ($text) {
+            return response()->json([
+                'success'     => false,
+                'message'     => $text,
+                'retry_after' => (int) ($headers['Retry-After'] ?? 60),
+            ], 429, $headers);
+        };
+        RateLimiter::for('assistant', fn (Request $request) => [
+            Limit::perMinute(max(1, (int) config('assistant.per_minute', 20)))->by('assistant:' . $request->ip())
+                ->response($chatLimited("You're sending messages very quickly. Please wait a moment and try again.")),
+            Limit::perDay(max(1, (int) config('assistant.per_day', 400)))->by('assistant-day:' . $request->ip())
+                ->response($chatLimited("You've reached today's chat limit. You can still search and browse venues as usual.")),
+            Limit::perMinute(max(1, (int) config('assistant.global_per_minute', 600)))->by('assistant-all')
+                ->response($chatLimited('Lots of people are chatting right now. Please try again in a minute.')),
         ]);
     }
 }

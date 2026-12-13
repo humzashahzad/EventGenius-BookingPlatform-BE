@@ -43,6 +43,10 @@ return [
             ],
             'client_options' => [
                 // Guzzle client options: https://docs.guzzlephp.org/en/stable/request-options.html
+                // Events are published synchronously during the API request, so never let an
+                // unreachable websocket server hold a request open for long.
+                'connect_timeout' => (float) env('REVERB_PUBLISH_CONNECT_TIMEOUT', 2),
+                'timeout' => (float) env('REVERB_PUBLISH_TIMEOUT', 5),
             ],
         ],
 
@@ -77,6 +81,22 @@ return [
             'driver' => 'null',
         ],
 
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Data change events (App\Events\EntityChanged)
+    |--------------------------------------------------------------------------
+    |
+    | Small "this record changed" events pushed to the people viewing it, so
+    | open pages refresh quietly. See docs/live-data.md. "queue" is the queue
+    | name the broadcast jobs go on (empty = the default queue).
+    |
+    */
+
+    'live_data' => [
+        'enabled' => (bool) env('LIVE_DATA_ENABLED', true),
+        'queue'   => env('LIVE_DATA_QUEUE') ?: null,
     ],
 
 ];

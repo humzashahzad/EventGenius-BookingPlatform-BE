@@ -157,6 +157,8 @@ Route::middleware('jwt')->group(function () {
 
 // ─── Store Profile (public view) ─────────────────────────────────────────────
 use App\Http\Controllers\Api\PublicStoreController;
+Route::get('/stores', [PublicStoreController::class, 'index'])->middleware('throttle:120,1');
+Route::get('/stores/cities', [PublicStoreController::class, 'cities'])->middleware('throttle:120,1');
 Route::get('/stores/{id}/profile', [PublicStoreController::class, 'show']);
 
 // ─── Venue Availability (public) ─────────────────────────────────────────────
@@ -164,10 +166,7 @@ use App\Http\Controllers\Api\VenueAvailabilityController;
 Route::get('/venues/{venueId}/availability', [VenueAvailabilityController::class, 'check']);
 Route::get('/venues/{venueId}/availability/month', [VenueAvailabilityController::class, 'getMonthAvailability']);
 
-// ─── PayFast Payment Gateway (SANDBOX) ──────────────────────────────────────
-// ╔══════════════════════════════════════════════════════════════════════╗
-// ║  SANDBOX MODE — Final Year Project Demo Only                       ║
-// ╚══════════════════════════════════════════════════════════════════════╝
+// ─── PayFast Payment Gateway ────────────────────────────────────────────────
 use App\Http\Controllers\Api\PayFastController;
 
 // Protected: generate PayFast payment data for a booking (client only)
@@ -191,6 +190,20 @@ Route::prefix('admin')
 
 // Public: PayFast ITN callback (NO auth — PayFast sends this server-to-server)
 Route::post('/payfast/itn', [PayFastController::class, 'itn']);
+
+// ─── Invoices (one per settled payment) ─────────────────────────────────────
+use App\Http\Controllers\Api\InvoiceController;
+
+Route::prefix('client')->middleware(['jwt', 'role:client'])->group(function () {
+    Route::get('/bookings/{id}/invoice', [InvoiceController::class, 'clientShow'])->whereNumber('id');
+    Route::get('/bookings/{id}/invoice.pdf', [InvoiceController::class, 'clientPdf'])->whereNumber('id');
+});
+Route::prefix('store')->middleware(['jwt', 'role:store_owner'])->group(function () {
+    Route::get('/bookings/{id}/invoice.pdf', [InvoiceController::class, 'storePdf'])->whereNumber('id');
+});
+Route::prefix('admin')->middleware(['jwt', 'role:admin'])->group(function () {
+    Route::get('/bookings/{id}/invoice.pdf', [InvoiceController::class, 'adminPdf'])->whereNumber('id');
+});
 
 // ─── Broadcasting Auth (JWT-compatible) ──────────────────────────────────────
 use App\Http\Controllers\Api\BroadcastAuthController;
@@ -244,6 +257,7 @@ Route::prefix('client')->middleware(['jwt', 'role:client'])->group(function () {
 
 Route::prefix('store')->middleware(['jwt', 'role:store_owner'])->group(function () {
     Route::get('/reviews', [StoreReviewController::class, 'index']);
+    Route::get('/reviews/insights', [StoreReviewController::class, 'insights']);
     Route::post('/reviews/{id}/reply', [StoreReviewController::class, 'reply']);
 
     Route::get('/venues/{id}/amenities', [StoreAmenityController::class, 'index']);
@@ -254,6 +268,7 @@ Route::prefix('store')->middleware(['jwt', 'role:store_owner'])->group(function 
 
 Route::prefix('admin')->middleware(['jwt', 'role:admin'])->group(function () {
     Route::get('/reviews', [AdminReviewController::class, 'index']);
+    Route::get('/reviews/insights', [AdminReviewController::class, 'insights']);
     Route::patch('/reviews/{id}/toggle-approval', [AdminReviewController::class, 'toggleApproval']);
     Route::delete('/reviews/{id}', [AdminReviewController::class, 'destroy']);
 });
@@ -273,4 +288,12 @@ Route::prefix('admin/search')->middleware(['jwt', 'role:admin'])->group(function
     Route::get('/analytics', [SearchRankingController::class, 'analytics']);
     Route::get('/venues', [SearchRankingController::class, 'venues']);
     Route::patch('/venues/{id}/boost', [SearchRankingController::class, 'boost']);
+});
+
+// ─── Ask EventGenius: chat-style venue search (see docs/search-assistant.md) ──
+use App\Http\Controllers\Api\AssistantController;
+
+Route::middleware('throttle:assistant')->prefix('assistant')->group(function () {
+    Route::get('/start', [AssistantController::class, 'start']);
+    Route::post('/message', [AssistantController::class, 'message']);
 });
